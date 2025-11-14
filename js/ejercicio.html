@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios JavaScript Completos</title>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios JavaScript Completos</title>
+    <style>
+        /* Estilos CSS Base */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Contenedor principal */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, color 0.3s; /* Transición para el contenedor también */
+        }
+
+        h1, h2, label { /* Agregamos label a los elementos con color por defecto */
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        h2 {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            transition: border-color 0.3s;
+        }
+
+        /* Estilos de formulario */
+        form {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fff; /* Asegurar fondo blanco en modo claro */
+            color: #333; /* Asegurar texto oscuro en modo claro */
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: block;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Estilos del Acordeón (Menú Interactivo) */
+        .acordeon-header {
+            background-color: #eee;
+            color: #333;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 15px;
+            transition: background-color 0.4s, color 0.4s;
+            margin-top: 10px;
+        }
+
+        .acordeon-content {
+            padding: 0 18px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out, background-color 0.3s, color 0.3s;
+            border: 1px solid #ddd;
+            border-top: none;
+        }
+
+        /* Estilos de Galería */
+        .gallery {
+            text-align: center;
+        }
+
+        .gallery img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+
+        .thumbnails img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            margin: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .thumbnails img:hover {
+            border-color: #007bff;
+        }
+
+        /* Estilos Resumen del Formulario */
+        #resumen-datos {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px dashed #007bff;
+            background-color: #e6f7ff;
+            border-radius: 5px;
+            display: none; /* Oculto por defecto */
+            transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+        }
+
+        /* ----------------------------------------------------- */
+        /* REGLAS ESPECÍFICAS PARA EL MODO OSCURO */
+        /* ----------------------------------------------------- */
+        body.dark-mode {
+            background-color: #222; /* Fondo oscuro principal */
+            color: #f4f4f4; /* Color de texto claro */
+        }
+
+        body.dark-mode .container {
+            background: #333; /* Fondo oscuro para el contenedor */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode label,
+        body.dark-mode p { /* Aseguramos que el texto dentro del body/container sea claro */
+            color: #f4f4f4;
+        }
+
+        body.dark-mode h2 {
+            border-bottom-color: #555; /* Borde más claro para los títulos */
+        }
+
+        body.dark-mode form {
+            background: #444; /* Fondo oscuro para el formulario */
+            border-color: #555;
+        }
+
+        body.dark-mode input[type="text"],
+        body.dark-mode input[type="email"],
+        body.dark-mode textarea {
+            background-color: #555; /* Fondo de inputs más oscuro */
+            color: #f4f4f4; /* Texto de inputs claro */
+            border-color: #666;
+        }
+
+        body.dark-mode .acordeon-header {
+            background-color: #555; /* Fondo oscuro para encabezados de acordeón */
+            color: #f4f4f4; /* Texto claro para encabezados */
+        }
+
+        body.dark-mode .acordeon-content {
+            background-color: #444; /* Fondo oscuro para contenido de acordeón */
+            border-color: #555;
+        }
+        
+        body.dark-mode .gallery img,
+        body.dark-mode .thumbnails img {
+            border-color: #666; /* Borde más claro para imágenes */
+        }
+
+        body.dark-mode #resumen-datos {
+            background-color: #444; /* Fondo oscuro para el resumen */
+            border-color: #00aaff; /* Borde del resumen se mantiene azul pero más brillante */
+            color: #f4f4f4;
+        }
+        
+        /* Asegurar que el mensaje de error se mantenga rojo */
+        body.dark-mode .error-message {
+            color: #ff6666; /* Un rojo más visible en oscuro */
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ejercicios de JavaScript</h1>
+
+    <div style="text-align: right;">
+        <label for="theme-toggle">Activar Modo Oscuro:</label>
+        <input type="checkbox" id="theme-toggle">
+    </div>
+
+    <h2>🕒 Fecha y Hora Actual</h2>
+    <p id="current-time">Cargando hora...</p>
+    
+    <h2>☰ Menú Interactivo (Acordeón)</h2>
+    <button class="acordeon-header">Sección 1: ¿Qué es JavaScript?</button>
+    <div class="acordeon-content">
+        <p>JavaScript es un lenguaje de programación interpretado que se utiliza principalmente para crear interactividad en el lado del cliente de una web.</p>
+    </div>
+
+    <button class="acordeon-header">Sección 2: ¿Qué es el DOM?</button>
+    <div class="acordeon-content">
+        <p>El DOM (Document Object Model) es una interfaz de programación para documentos HTML y XML. Permite a JavaScript acceder y manipular elementos de la página.</p>
+    </div>
+    
+    <h2>🖼️ Galería de Imágenes</h2>
+    <div class="gallery">
+        <img id="main-image" src="https://picsum.photos/id/10/600/400" alt="Imagen principal">
+        <br>
+        
+        <button id="prev-btn">Anterior</button>
+        <button id="next-btn">Siguiente</button>
+
+        <div class="thumbnails">
+            <img src="https://picsum.photos/id/10/50/50" data-full="https://picsum.photos/id/10/600/400" alt="Thumbnail 1">
+            <img src="https://picsum.photos/id/20/50/50" data-full="https://picsum.photos/id/20/600/400" alt="Thumbnail 2">
+            <img src="https://picsum.photos/id/30/50/50" data-full="https://picsum.photos/id/30/600/400" alt="Thumbnail 3">
+        </div>
+    </div>
+
+    <h2>📝 Formulario de Contacto y Resumen</h2>
+    <form id="contact-form">
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" name="name" required>
+        <span class="error-message" id="error-name"></span>
+
+        <label for="email">Correo Electrónico:</label>
+        <input type="email" id="email" name="email" required>
+        <span class="error-message" id="error-email"></span>
+
+        <label for="message">Mensaje:</label>
+        <textarea id="message" name="message" required></textarea>
+        <span class="error-message" id="error-message"></span>
+
+        <button type="submit">Mostrar Resumen</button>
+    </form>
+    
+    <div id="resumen-datos">
+        <h3>Resumen de Datos</h3>
+        <p><strong>Nombre:</strong> <span id="summary-name"></span></p>
+        <p><strong>Correo:</strong> <span id="summary-email"></span></p>
+        <p><strong>Mensaje:</strong> <span id="summary-message"></span></p>
+        <button id="send-btn">Enviar Formulario</button>
+    </div>
+    
+</div>
+
+<script src="ejercicio.js"></script>
+</body>
+</html>
